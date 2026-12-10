@@ -1,10 +1,10 @@
 # git alias  
 source ~/.zsh/git.plugin.zsh 
 # >> ssh shorts
-source ~/.zsh/sshshorts
+[[ -r ~/.zsh/sshshorts ]] && source ~/.zsh/sshshorts
 
 # >>> bob nvim manager
-export PATH=$PATH:$HOME/.local/share/bob/nvim-bin
+export PATH="$PATH:$HOME/.local/share/bob/nvim-bin"
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!

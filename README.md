@@ -1,7 +1,17 @@
 # dotprofile
-normal personal profile, not a z-turn guy, evertything stays simple
 
+Shell, editor, and coding agent settings.
 
-```shell
-curl -o- https://raw.githubusercontent.com/austiecodes/dotprofile/refs/heads/main/init_instance.sh | bash
-```
+## Layout
+
+Paths mirror `$HOME`.
+
+| Path | Note |
+| --- | --- |
+| `.vimrc`, `.vim/` | Vim with vim-plug and coc.nvim |
+| `.claude/` | Claude Code settings, status line script, agents |
+| `.codex/` | Codex personal settings and hooks |
+| `.pi/agent/settings.json` | Pi user settings |
+| `.agents/AGENTS.md` | Shared agent instructions. Link `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` to it |
+
+Merge the agent settings into the matching local files to preserve machine-specific settings.

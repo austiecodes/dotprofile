@@ -1,2 +1,17 @@
 .DS_Store
 .vim/plugged
+.zsh/sshshorts
+.agents/mems/
+/.agents/*
+!/.agents/AGENTS.md
+/.claude/*
+!/.claude/settings.json
+!/.claude/agents/
+!/.claude/scripts/
+/.codex/*
+!/.codex/config.toml
+!/.codex/hooks.json
+/.pi/*
+!/.pi/agent/
+/.pi/agent/*
+!/.pi/agent/settings.json

@@ -1,0 +1,57 @@
+model = "gpt-6.2-astra"
+model_context_window = 872000
+model_auto_compact_token_limit = 500000
+personality = "pragmatic"
+model_reasoning_effort = "high"
+
+[features]
+plugins = true
+hooks = true
+js_repl = false
+plugin_hooks = true
+
+[tui]
+status_line = ["model-with-reasoning", "current-dir", "git-branch", "context-used", "five-hour-limit", "weekly-limit"]
+status_line_use_colors = true
+resume_cwd = "session"
+fullscreen_transcript = true
+
+[desktop]
+usePointerCursors = true
+mac-menu-bar-enabled = false
+localeOverride = "en-US"
+dock-icon-preference = "codex-system"
+selected-avatar-id = "seedy"
+conversationDetailMode = "STEPS_COMMANDS"
+
+[desktop.appearanceLightChromeTheme]
+accent = "#339cff"
+contrast = 45
+ink = "#1a1c1f"
+opaqueWindows = false
+surface = "#ffffff"
+
+[desktop.appearanceLightChromeTheme.fonts]
+code = "JetBrainsMono Nerd Font"
+ui = "JetBrainsMono Nerd Font"
+
+[desktop.appearanceLightChromeTheme.semanticColors]
+diffAdded = "#00a240"
+diffRemoved = "#ba2623"
+skill = "#924ff7"
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#339cff"
+contrast = 60
+ink = "#ffffff"
+opaqueWindows = false
+surface = "#181818"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+code = "JetBrainsMono Nerd Font"
+ui = "JetBrainsMono Nerd Font"
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#40c977"
+diffRemoved = "#fa423e"
+skill = "#ad7bf9"

@@ -1,0 +1,6 @@
+{
+  "go.goplsPath": "~/go/bin/gopls",
+  "python.linting.ruffEnabled": true,
+  "python.linting.ruffPath": "~/.local/bin/ruff",
+  "rust-analyzer.server.path": "~/.cargo/bin/rust-analyzer"
+}
