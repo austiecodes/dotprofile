@@ -78,61 +78,17 @@ nnoremap <silent> <Leader>wd :close<CR>
 nnoremap <silent> <C-s> :write<CR>
 inoremap <silent> <C-s> <C-o>:write<CR>
 
-function! s:ProjectRoot() abort
-  let root = trim(system('git rev-parse --show-toplevel'))
-  return v:shell_error ? getcwd() : root
-endfunction
-
-function! s:Terminal(scope) abort
-  let active = get(t:, 'terminal_buffer', -1)
-  let window = bufwinid(active)
-  if a:scope ==# 'toggle' && window != -1
-    call win_execute(window, 'hide')
-    return
-  endif
-
-  call s:FocusEditor()
-  if !exists('t:terminals')
-    let t:terminals = {}
-  endif
-  if a:scope ==# 'toggle' && term_getstatus(active) =~# 'running'
-    let buffer = active
-  else
-    let dir = resolve(a:scope ==# 'cwd' ? getcwd() : s:ProjectRoot())
-    let buffer = get(t:terminals, dir, -1)
-    if term_getstatus(buffer) !~# 'running'
-      let buffer = term_start([&shell], {'cwd': dir, 'hidden': 1, 'term_finish': 'close'})
-      if !buffer
-        echoerr 'Cannot start the terminal.'
-        return
-      endif
-      let t:terminals[dir] = buffer
-    endif
-  endif
-
-  if window != -1 && active != buffer
-    call win_execute(window, 'hide')
-  endif
-  let t:terminal_buffer = buffer
-  if win_gotoid(bufwinid(buffer))
-    return
-  endif
-  silent execute 'botright sbuffer ' . buffer
-  resize 12
-  setlocal winfixheight nobuflisted nonumber norelativenumber signcolumn=no
-  tnoremap <buffer> <silent> <C-/> <C-w>:hide<CR>
-  tnoremap <buffer> <silent> <Char-31> <C-w>:hide<CR>
-  tnoremap <buffer> <silent> <Char-23>k <C-w>p
-endfunction
-
-nnoremap <silent> <C-/> :call <SID>Terminal('toggle')<CR>
-nnoremap <silent> <Char-31> :call <SID>Terminal('toggle')<CR>
-nnoremap <silent> <Leader>ft :call <SID>Terminal('project')<CR>
-nnoremap <silent> <Leader>fT :call <SID>Terminal('cwd')<CR>
+nnoremap <silent> <C-/> :call dotprofile#terminal('toggle')<CR>
+nnoremap <silent> <Char-31> :call dotprofile#terminal('toggle')<CR>
+nnoremap <silent> <Leader>ft :call dotprofile#terminal('directory', dotprofile#project_root())<CR>
+nnoremap <silent> <Leader>fT :call dotprofile#terminal('directory', getcwd())<CR>
+nnoremap <silent> <Leader>tv :call dotprofile#terminal('right')<CR>
+nnoremap <silent> <Leader>th :call dotprofile#terminal('below')<CR>
+nnoremap <silent> <Leader>tt :call dotprofile#list_terminals()<CR>
 
 function! s:SearchProject(target) abort
   call s:FocusEditor()
-  let root = s:ProjectRoot()
+  let root = dotprofile#project_root()
   if a:target ==# 'files'
     call fzf#vim#files(root, fzf#vim#with_preview())
   else
@@ -238,6 +194,7 @@ let g:which_key_map = {
       \       'p': 'Preview unstaged hunk', 's': 'Status', 'h': 'File history'},
       \ 's': {'name': '+search', 'g': 'Project text', 'G': 'Directory text',
       \       'd': 'Diagnostics', 'k': 'Key mappings'},
+      \ 't': {'name': '+terminal', 'v': 'Split right', 'h': 'Split below', 't': 'List terminals'},
       \ 'w': {'name': '+window', 'd': 'Close window'},
       \ }
 if !empty(globpath(&runtimepath, 'autoload/which_key.vim'))
