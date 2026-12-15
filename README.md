@@ -17,6 +17,13 @@ Paths mirror `$HOME`.
 
 Merge the agent settings into the matching local files to preserve machine-specific settings.
 
+## Neovim
+
+LazyVim uses Catppuccin Mocha with a black editor background and dark gray panels.
+Press `Space u C` to preview themes. To change the default, edit `.config/nvim/lua/plugins/colorscheme.lua`.
+
+In Neovim 0.13, save your files and run `:restart` to reload the configuration and restore the window layout.
+
 ## Vim
 
 The configuration uses Homebrew's `/opt/homebrew/opt/fzf` path and `rg` for text search.
