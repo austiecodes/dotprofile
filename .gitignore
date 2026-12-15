@@ -11,6 +11,10 @@
 /.codex/*
 !/.codex/config.toml
 !/.codex/hooks.json
+/.config/nvim/**/.env*
+/.config/nvim/**/local.lua
+/.config/nvim/**/*.local.lua
+/.config/nvim/**/Session*.vim
 /.pi/*
 !/.pi/agent/
 /.pi/agent/*

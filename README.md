@@ -9,6 +9,7 @@ Paths mirror `$HOME`.
 | Path | Note |
 | --- | --- |
 | `.vimrc`, `.vim/` | Vim with vim-plug and coc.nvim |
+| `.config/nvim/` | Neovim with LazyVim and CodeDiff (`Space g v`) |
 | `.claude/` | Claude Code settings, status line script, agents |
 | `.codex/` | Codex personal settings and hooks |
 | `.pi/agent/settings.json` | Pi user settings |
